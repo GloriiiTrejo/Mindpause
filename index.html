@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindPause | Cuida tu mente, continua tu camino</title>
+    <style>
+        /* --- ESTILOS GENERALES Y PALETA DE COLOR --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f7fafc;
+            color: #1a202c;
+            line-height: 1.6;
+        }
+
+        /* --- ENCABEZADO Y NAVEGACIÓN --- */
+        header {
+            background-color: #0b192c;
+            color: #ffffff;
+            padding: 18px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+        }
+
+        .logo-text span {
+            color: #4a7c59; /* Verde brote */
+            font-weight: 300;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #81e6d9;
+        }
+
+        /* --- SECCIÓN HERO (PRINCIPAL) --- */
+        .hero {
+            background: linear-gradient(135deg, #0b192c 0%, #1e3e62 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero-tagline {
+            font-size: 18px;
+            color: #cbd5e0;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: #1e3e62;
+            border: 2px solid #81e6d9;
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #81e6d9;
+            color: #0b192c;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #ffffff;
+            color: #0b192c;
+        }
+
+        /* --- SECCIONES DE SERVICIOS --- */
+        .section {
+            padding: 60px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            color: #0b192c;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #4a5568;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+
+        /* SERVICIO 1: EJERCICIOS Y ÁNIMO */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #0b192c;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #4a5568;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* SIMULADOR DE RESPIRACIÓN Y ÁNIMO */
+        .interactive-box {
+            background-color: #f0f4f8;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .mood-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .mood-btn {
+            background: white;
+            border: 1px solid #cbd5e0;
+            font-size: 24px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .mood-btn:hover {
+            transform: scale(1.15);
+        }
+
+        /* SERVICIO 2: CHAT CON PSICÓLOGOS */
+        .chat-banner {
+            background: linear-gradient(135deg, #1e3e62 0%, #0b192c 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .chat-text h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .chat-text p {
+            color: #cbd5e0;
+            max-width: 550px;
+        }
+
+        /* SERVICIO 3: DESCARGA */
+        .download-box {
+            text-align: center;
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 50px 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #0b192c;
+            color: #a0aec0;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 14px;
+            border-top: 1px solid #1e3e62;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* Simplificado para móviles */
+            }
+            .hero h1 {
+                font-size: 28px;
+            }
+            .chat-banner {
+                text-align: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO PÚBLICO DE LA MARCA -->
+    <header>
+        <div class="header-container">
+            <div class="brand">
+                <div class="logo-text">MIND<span>PAUSE</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#herramientas">Herramientas</a></li>
+                    <li><a href="#orientacion">Orientación Vía Chat</a></li>
+                    <li><a href="#app">Descargar App</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION / PORTADA DE BIENVENIDA AL USUARIO -->
+    <section id="inicio" class="hero">
+        <div class="hero-container">
+            <h1>Tu espacio seguro para hacer una pausa, autorregularte y seguir adelante.</h1>
+            <p class="hero-tagline">"La salud mental no es una moda ni una debilidad; es aprender a cuidar la mente con la misma urgencia con la que cuidamos el cuerpo."</p>
+            <div class="cta-buttons">
+                <a href="#herramientas" class="btn-primary">Probar Ejercicio Gratis</a>
+                <a href="#orientacion" class="btn-secondary">Hablar con un Psicólogo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 1: HERRAMIENTAS PREVENTIVAS Y GESTIÓN DEL ESTRÉS -->
+    <section id="herramientas" class="section">
+        <h2 class="section-title">Herramientas Inmediatas de Autorregulación</h2>
+        <p class="section-subtitle">Diseñadas para ayudarte a recuperar el equilibrio emocional en minutos durante tu día académico o laboral.</p>
+
+        <div class="grid-2">
+            <!-- Herramienta A -->
+            <div class="card">
+                <div class="card-icon">🫁</div>
+                <h3>Pausa Consciente (3 Minutos)</h3>
+                <p>Un micro-ejercicio guiado de respiración profunda para liberar la tensión acumulada antes de un examen o entrega de trabajo.</p>
+                <div class="interactive-box">
+                    <p><strong>Técnica 4-4-6:</strong> Inhala en 4s, sostén en 4s y exhala en 6s.</p>
+                    <button class="btn-primary" style="margin-top: 15px; width: 100%; border: none; cursor: pointer;" onclick="alert('Iniciando tu sesión de respiración de 3 minutos...');">Iniciar Pausa</button>
+                </div>
+            </div>
+
+            <!-- Herramienta B -->
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Monitoreo de Estado de Ánimo</h3>
+                <p>Registra cómo te sientes hoy para recibir recomendaciones personalizadas de autorregulación y hábitos saludables.</p>
+                <div class="interactive-box">
+                    <p><strong>¿Cómo te sientes en este momento?</strong></p>
+                    <div class="mood-buttons">
+                        <button class="mood-btn" onclick="alert('¡Qué bueno que te sientas bien! Aprovecha tu energía para tus metas de hoy.');">😃</button>
+                        <button class="mood-btn" onclick="alert('Si sientes presión, recuerda tomarte 5 minutos para despejar tu mente.');">😐</button>
+                        <button class="mood-btn" onclick="alert('Te recomendamos hacer una pausa guiada de respiración antes de continuar.');">😟</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: CANALIZACIÓN Y CHAT CON PSICÓLOGOS -->
+    <section id="orientacion" class="section">
+        <div class="chat-banner">
+            <div class="chat-text">
+                <h3>Orientación Psicológica Profesional en Línea</h3>
+                <p>Cuando la autorregulación no es suficiente, cuenta con un espacio confidencial y seguro para orientarte por chat con psicólogos capacitados en todo momento.</p>
+            </div>
+            <div>
+                <button class="btn-primary" style="background-color: #81e6d9; color: #0b192c; border: none; padding: 15px 30px; font-size: 16px; cursor: pointer;" onclick="alert('Conectando de forma segura al chat de apoyo de MindPause...');">
+                    Iniciar Chat Seguro 💬
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: DESCARGA DE LA APLICACIÓN MÓVIL -->
+    <section id="app" class="section">
+        <div class="download-box">
+            <h2 class="section-title">Lleva tu pausa a todos lados</h2>
+            <p class="section-subtitle">Descarga la aplicación móvil de MindPause para acceder a tus herramientas preventivas y ejercicios de respiración incluso sin conexión a internet.</p>
+            <button class="btn-primary" style="background-color: #0b192c; color: white; padding: 15px 35px; border: none; cursor: pointer;" onclick="alert('Descargando la aplicación móvil MindPause App...');">
+                Descargar Aplicación Móvil (.APK) 📱
+            </button>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA COMERCIAL/CORPORATIVO -->
+    <footer>
+        <p><strong>MindPause</strong> — Plataforma y Aplicación de Bienestar y Salud Mental Preventiva[cite: 6].</p>
+        <p>Alineado con el Objetivo de Desarrollo Sostenible 3 (ODS 3: Salud y Bienestar) de la Agenda 2030[cite: 7].</p>
+        <p style="margin-top: 15px; font-size: 12px; color: #718096;">&copy; 2026 MindPause Inc. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
