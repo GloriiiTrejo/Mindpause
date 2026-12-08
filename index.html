@@ -117,6 +117,7 @@
             text-decoration: none;
             font-weight: 600;
             transition: all 0.3s;
+            display: inline-block;
         }
 
         .btn-primary:hover {
@@ -133,6 +134,7 @@
             text-decoration: none;
             font-weight: 600;
             transition: all 0.3s;
+            display: inline-block;
         }
 
         .btn-secondary:hover {
@@ -223,7 +225,7 @@
             transform: scale(1.15);
         }
 
-        /* SERVICIO 2: CHAT CON PSICÓLOGOS */
+        /* SERVICIO 2: CITAS Y ORIENTACIÓN PSICOLÓGICA */
         .chat-banner {
             background: linear-gradient(135deg, #1e3e62 0%, #0b192c 100%);
             color: white;
@@ -234,16 +236,40 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .chat-banner:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(11, 25, 44, 0.2);
         }
 
         .chat-text h3 {
             font-size: 24px;
             margin-bottom: 10px;
+            color: #ffffff;
         }
 
         .chat-text p {
             color: #cbd5e0;
             max-width: 550px;
+        }
+
+        .btn-directory {
+            background-color: #81e6d9;
+            color: #0b192c;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+
+        .chat-banner:hover .btn-directory {
+            background-color: #ffffff;
         }
 
         /* SERVICIO 3: DESCARGA */
@@ -272,7 +298,7 @@
 
         @media (max-width: 768px) {
             nav ul {
-                display: none; /* Simplificado para móviles */
+                display: none;
             }
             .hero h1 {
                 font-size: 28px;
@@ -296,7 +322,7 @@
                 <ul>
                     <li><a href="#inicio">Inicio</a></li>
                     <li><a href="#herramientas">Herramientas</a></li>
-                    <li><a href="#orientacion">Orientación Vía Chat</a></li>
+                    <li><a href="https://defensoria.uam.mx/wp-content/uploads/Directorio-apoyo-psicologico-2026.pdf#page=10" target="_blank" rel="noopener noreferrer">Citas Psicológicas</a></li>
                     <li><a href="#app">Descargar App</a></li>
                 </ul>
             </nav>
@@ -310,7 +336,7 @@
             <p class="hero-tagline">"La salud mental no es una moda ni una debilidad; es aprender a cuidar la mente con la misma urgencia con la que cuidamos el cuerpo."</p>
             <div class="cta-buttons">
                 <a href="#herramientas" class="btn-primary">Probar Ejercicio Gratis</a>
-                <a href="#orientacion" class="btn-secondary">Hablar con un Psicólogo</a>
+                <a href="https://defensoria.uam.mx/wp-content/uploads/Directorio-apoyo-psicologico-2026.pdf#page=10" target="_blank" rel="noopener noreferrer" class="btn-secondary">Citas Psicológicas Gratuitas</a>
             </div>
         </div>
     </section>
@@ -349,19 +375,21 @@
         </div>
     </section>
 
-    <!-- SECCIÓN 2: CANALIZACIÓN Y CHAT CON PSICÓLOGOS -->
+    <!-- SECCIÓN 2: CITAS PSICOLÓGICAS GRATUITAS Y CANALIZACIÓN -->
     <section id="orientacion" class="section">
-        <div class="chat-banner">
-            <div class="chat-text">
-                <h3>Orientación Psicológica Profesional en Línea</h3>
-                <p>Cuando la autorregulación no es suficiente, cuenta con un espacio confidencial y seguro para orientarte por chat con psicólogos capacitados en todo momento.</p>
+        <a href="https://defensoria.uam.mx/wp-content/uploads/Directorio-apoyo-psicologico-2026.pdf#page=10" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: block;">
+            <div class="chat-banner" style="cursor: pointer;">
+                <div class="chat-text">
+                    <h3>Citas y Orientación Psicológica Gratuita</h3>
+                    <p>Cuando la autorregulación no es suficiente, accede de inmediato al directorio oficial de apoyo psicológico gratuito para agendar tu cita y recibir atención profesional segura y confidencial.</p>
+                </div>
+                <div>
+                    <span class="btn-directory">
+                        Agendar Cita Gratuita 📋
+                    </span>
+                </div>
             </div>
-            <div>
-                <button class="btn-primary" style="background-color: #81e6d9; color: #0b192c; border: none; padding: 15px 30px; font-size: 16px; cursor: pointer;" onclick="alert('Conectando de forma segura al chat de apoyo de MindPause...');">
-                    Iniciar Chat Seguro 💬
-                </button>
-            </div>
-        </div>
+        </a>
     </section>
 
     <!-- SECCIÓN 3: DESCARGA DE LA APLICACIÓN MÓVIL -->
@@ -377,8 +405,8 @@
 
     <!-- PIE DE PÁGINA COMERCIAL/CORPORATIVO -->
     <footer>
-        <p><strong>MindPause</strong> — Plataforma y Aplicación de Bienestar y Salud Mental Preventiva[cite: 6].</p>
-        <p>Alineado con el Objetivo de Desarrollo Sostenible 3 (ODS 3: Salud y Bienestar) de la Agenda 2030[cite: 7].</p>
+        <p><strong>MindPause</strong> — Plataforma y Aplicación de Bienestar y Salud Mental Preventiva.</p>
+        <p>Alineado con el Objetivo de Desarrollo Sostenible 3 (ODS 3: Salud y Bienestar) de la Agenda 2030.</p>
         <p style="margin-top: 15px; font-size: 12px; color: #718096;">&copy; 2026 MindPause Inc. Todos los derechos reservados.</p>
     </footer>
 
